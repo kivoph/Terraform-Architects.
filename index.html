@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terraform Architects | Design &amp; Build, Quezon City</title>
+<meta name="description" content="Terraform Architects is a design and build company in Quezon City. We offer architectural and engineering plans, masterplans, interior design, design and build, interior fit outs, and resort, pool and spa projects.">
+<link rel="preload" as="image" href="assets/hero-house-v2.webp"><meta name="theme-color" content="#141414"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#141414;--bk2:#1e1e1e;--wh:#f4f4f2;--gr:#8d8d8a;--ln:rgba(255,255,255,.18);--lk:rgba(20,20,20,.18);--f1:'Playfair Display',Georgia,'Times New Roman',serif;--f2:'Instrument Sans',system-ui,-apple-system,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bk);color:var(--wh);font:400 1rem/1.6 var(--f2);overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit}section{scroll-margin-top:64px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}.lt :focus-visible{outline-color:#141414}
+.w{padding:clamp(72px,11vw,150px) 5vw}.lt{background:var(--wh);color:var(--bk)}
+h2,h3,h1{font-family:var(--f1);font-weight:600;line-height:1.12;letter-spacing:0}
+h2{font-size:clamp(2.1rem,4.8vw,3.9rem)}p.sub{color:var(--gr);max-width:46ch;margin-top:1rem}.lt p.sub{color:#5c5c5a}
+.btn{display:inline-block;border:1px solid #fff;background:#fff;color:var(--bk);padding:.85rem 1.5rem;border-radius:99px;font:500 .95rem var(--f2);text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:#fff}.btn.o{background:transparent;color:#fff}.btn.o:hover{background:#fff;color:var(--bk)}.btn.sm{padding:.55rem 1.1rem;font-size:.88rem}
+.lt .btn{background:var(--bk);color:#fff;border-color:var(--bk)}.lt .btn:hover{background:transparent;color:var(--bk)}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px;transition:background .3s,backdrop-filter .3s}
+header.on{background:rgba(20,20,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.lg img{height:34px;width:auto}nav{display:flex;align-items:center;gap:2rem}nav a:not(.btn){text-decoration:none;font-size:.95rem;opacity:.8}nav a:not(.btn):hover{opacity:1}
+#mb{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative;z-index:60}
+#mb i{position:absolute;left:11px;right:11px;height:2px;background:#fff;transition:transform .3s}#mb i:first-child{top:18px}#mb i:last-child{top:25px}
+#mb[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}#mb[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2.2rem;font-size:.85rem;color:var(--gr);animation:fd 1s .75s both}
+.sv{display:grid;grid-template-columns:1fr 2fr;gap:6vw}.sv>div:first-child{align-self:start;position:sticky;top:110px}
+.sv li{list-style:none;border-top:1px solid var(--lk);padding:2rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem}.sv li:last-child{border-bottom:1px solid var(--lk)}
+.sv h3{font-size:clamp(1.6rem,2.6vw,2.2rem)}.sv li p{color:#4d4d4b;align-self:center}
+.pr{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:4rem;counter-reset:s}
+.pr li{border-top:1px solid var(--ln);padding:1.6rem 1.4rem 0 0;counter-increment:s}.pr li:before{content:counter(s);font:500 2.6rem var(--f1);color:var(--gr);display:block;margin-bottom:1rem}
+.pr b{display:block;font:600 1.35rem var(--f1);margin-bottom:.4rem}.pr span{color:#b9b9b6;font-size:.95rem;display:block}
+.fl{display:flex;gap:.6rem;flex-wrap:wrap;margin:2.4rem 0}.fl button{border:1px solid var(--lk);background:transparent;color:var(--bk);padding:.55rem 1.1rem;border-radius:99px;font:500 .9rem var(--f2);cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--bk);color:#fff;border-color:var(--bk)}
+.gl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:16px}.gl figure{grid-column:span 2;margin-bottom:22px;cursor:zoom-in}.gl figure.w3{grid-column:span 3}.gl figure.w6{grid-column:span 6}.gl figure.w6 .im{aspect-ratio:21/9}@media(max-width:900px){.gl figure{grid-column:span 3}.gl figure.w6 .im{aspect-ratio:16/9}}@media(max-width:560px){.gl figure,.gl figure.w3,.gl figure.w6{grid-column:span 6}.gl figure.w6 .im{aspect-ratio:4/3}}.gl figure[hidden]{display:none}
+.gl .im{overflow:hidden;background:#ddd}.gl img{width:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.gl figure:hover img{transform:scale(1.04)}
+.gl figcaption{padding:.7rem 0 0;font-size:.92rem;line-height:1.4}.gl figcaption b{display:block;font-weight:600}.gl figcaption span{color:#5c5c5a}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.96);display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 4vw 24px;color:#fff}#lb.o{display:flex}
+#lb img{max-height:72vh;max-width:100%;object-fit:contain}#lb p{margin-top:1rem;text-align:center;max-width:60ch;font-size:.95rem}#lb p b{display:block}
+#lb button{position:absolute;background:none;border:1px solid var(--ln);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+#lx{top:calc(14px + env(safe-area-inset-top,0px));right:14px}#lp{left:14px;top:50%}#ln{right:14px;top:50%}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1.6rem;margin-top:3rem;max-width:900px}form .f{grid-column:1/-1}
+label{display:block;font-size:.85rem;color:#b9b9b6;margin-bottom:.4rem}
+input,select,textarea{width:100%;background:var(--bk2);color:#fff;border:1px solid var(--ln);border-radius:10px;padding:.85rem 1rem;font:400 1rem var(--f2)}
+textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #fff;outline-offset:1px}
+#res{display:none;max-width:900px;margin-top:3rem;border:1px solid var(--ln);padding:clamp(1.4rem,4vw,2.6rem);border-radius:14px}#res h3{font-size:2.2rem;margin-bottom:.6rem}
+#res pre{white-space:pre-wrap;background:var(--bk2);padding:1rem;border-radius:10px;margin:1.4rem 0;font:400 .9rem/1.6 var(--f2);color:#d8d8d5}
+.ct{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:3rem}.ct li{border-top:1px solid var(--lk);padding-top:1rem}
+.ct b{display:block;font-weight:600;margin-bottom:.3rem}.ct a{text-underline-offset:3px}
+footer{padding:2.4rem 5vw calc(2.4rem + 70px);display:flex;gap:1.4rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.88rem;color:var(--gr);border-top:1px solid var(--ln)}footer img{height:30px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#tp{width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:rgba(20,20,20,.9);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}#tp.show{opacity:1;pointer-events:auto;transform:none}
+.ch{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.1rem}.ch button,.ch a{border:1px solid var(--ln);background:transparent;color:#fff;border-radius:99px;padding:.4rem .8rem;font:500 .8rem var(--f2);cursor:pointer;text-decoration:none}
+@media(max-width:900px){
+ nav{position:fixed;inset:0;background:var(--bk);flex-direction:column;justify-content:center;gap:1.6rem;display:none;z-index:55}nav.o{display:flex}nav a:not(.btn){font:600 1.9rem var(--f1);opacity:1}#mb{display:block}
+ .sv,.sv li{grid-template-columns:1fr}.sv>div:first-child{position:static}.sv li{gap:.8rem}.pr{grid-template-columns:1fr}.pr li{padding-bottom:1.4rem}
+ form{grid-template-columns:1fr}#lp,#ln{top:auto;bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+html,body{max-width:100%;overflow-x:hidden}
+.gl{columns:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 16px}
+.gl figure{margin:0}.gl .im{aspect-ratio:4/3;position:static;width:auto;transform:none;margin:0;z-index:auto;will-change:auto}.gl img{height:100%;object-fit:cover;display:block}
+.rv{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.gl figure img,.gl figure:hover img{transform:translate3d(0,var(--py,0px),0) scale(1.16);transition:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+#hd{animation:hdi 1s .15s backwards}@keyframes hdi{from{opacity:0}}
+.fab{animation:hdi 1s .5s backwards}
+/* ===== walkthrough video ===== */
+.wk{display:grid;grid-template-columns:1fr 340px;gap:6vw;align-items:center}
+.wt .cta{margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.ph{position:relative;width:min(340px,100%);aspect-ratio:720/1278;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(20,20,20,.35);justify-self:end}
+.ph{z-index:2;isolation:isolate}.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ph button{z-index:3;touch-action:manipulation;position:absolute;border:0;cursor:pointer;color:#fff;background:rgba(20,20,20,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:50%;display:grid;place-items:center}
+#wm{right:12px;bottom:12px;width:44px;height:44px}
+#wp{left:50%;top:50%;width:76px;height:76px;transform:translate(-50%,-50%);transition:opacity .3s}.ph.pl #wp{opacity:0;pointer-events:none}
+@media(max-width:900px){.wk{grid-template-columns:1fr}.ph{justify-self:center;width:min(300px,78vw)}}
+
+/* ===== contact: message form with attachments ===== */
+.cw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,6vw,6rem);margin-top:3rem;align-items:start}
+.cw .ct{grid-template-columns:1fr;gap:1.4rem;margin-top:0;position:sticky;top:110px}.cw .ct li{overflow-wrap:anywhere}
+#cf{display:block;max-width:none;margin:0;background:#fff;border:1px solid var(--lk);border-radius:20px;padding:clamp(1.4rem,3.5vw,2.8rem)}
+#cf h3{font-size:clamp(1.9rem,3.2vw,2.6rem);margin-bottom:.4rem}#cf .sub{margin:0 0 1.6rem}
+#cf .g{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem 1.4rem}#cf .g .f{grid-column:1/-1}
+#cf label{color:#5c5c5a;font-size:.85rem;margin-bottom:.15rem}
+#cf input:not([type=file]),#cf select,#cf textarea{background:transparent;color:var(--bk);border:0;border-bottom:1px solid var(--lk);border-radius:0;padding:.6rem 0;font-size:1rem}
+#cf textarea{min-height:120px;resize:vertical}
+#cf input:focus,#cf select:focus,#cf textarea:focus{outline:0;border-bottom-color:var(--bk);box-shadow:0 1px 0 var(--bk)}
+#cf select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23141414' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") right .2rem center no-repeat;padding-right:1.6rem}
+#cf input.bad,#cf textarea.bad{border-bottom-color:#b3261e}
+.dz{position:relative;border:1.5px dashed rgba(20,20,20,.35);border-radius:14px;padding:1.4rem 1rem;text-align:center;background:#f7f7f5;transition:background .2s,border-color .2s;cursor:pointer}
+.dz.dg{background:#ececea;border-color:var(--bk)}.dz:focus-within{outline:2px solid var(--bk);outline-offset:2px}
+.dz input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.dz b{display:block;font-weight:600}.dz span{display:block;font-size:.85rem;color:#5c5c5a;margin-top:.2rem}
+.dz svg{margin:0 auto .5rem;display:block}
+.fs{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.8rem;margin-top:.9rem}.fs:empty{display:none}
+.fs li{position:relative;border:1px solid var(--lk);border-radius:10px;overflow:hidden;background:#fff;aspect-ratio:1;display:flex;flex-direction:column}
+.fs .th{flex:1;min-height:0;background:#ececea;display:grid;place-items:center;font:600 .8rem var(--f2);color:#5c5c5a}.fs .th img{width:100%;height:100%;object-fit:cover}
+.fs .nm{font-size:.72rem;line-height:1.25;padding:.35rem .5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs button{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(20,20,20,.8);color:#fff;font-size:1rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.cnote{font-size:.8rem;color:#5c5c5a;margin-top:.6rem}.cerr{color:#b3261e;font-size:.85rem;margin-top:.5rem;min-height:1em}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+#cf .btn{width:100%;text-align:center;padding:1.05rem 1.5rem;border-radius:10px;letter-spacing:.2em;text-transform:uppercase;font-size:.82rem;margin-top:1.4rem}
+#cf .btn[disabled]{opacity:.55;cursor:wait}
+#cr{display:none;background:#fff;border:1px solid var(--lk);border-radius:20px;padding:clamp(1.4rem,3.5vw,2.8rem)}#cr h3{font-size:clamp(1.9rem,3.2vw,2.6rem);margin-bottom:.6rem}
+#cr pre{white-space:pre-wrap;word-break:break-word;background:#f4f4f2;padding:1rem;border-radius:10px;margin:1.2rem 0;font:400 .9rem/1.6 var(--f2);color:#3d3d3b}
+#cr .cta{animation:none}#csh[hidden],#cr [hidden]{display:none!important}#cr .btn.o{background:transparent;color:var(--bk)}#cr .btn.o:hover{background:var(--bk);color:#fff}
+@media(max-width:900px){.cw{grid-template-columns:1fr;gap:2.4rem}.cw .ct{position:static;grid-template-columns:1fr 1fr}.fs{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+@media(max-width:560px){#cf .g{grid-template-columns:1fr}.cw .ct{grid-template-columns:1fr}#cf input,#cf select,#cf textarea{font-size:16px}#cr .cta .btn{width:100%;text-align:center}}
+
+/* mobile menu fix: backdrop-filter on the header trapped the fixed full-screen menu inside the header bar */
+header.mo .lg{position:relative;z-index:60}header.mo{backdrop-filter:none;-webkit-backdrop-filter:none;background:transparent}
+@media(max-width:900px){nav{height:100vh;height:100dvh;overflow-y:auto;padding:80px 6vw;background:#141414}nav.o{display:flex}nav .btn.sm{font-size:1rem;padding:.8rem 1.6rem}#mb{z-index:60}}
+
+/* ===== header ===== */
+header{color:var(--bk);justify-content:flex-start;gap:clamp(.6rem,2vw,2rem);background:rgba(244,244,242,.95);padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right))}
+header.on{background:rgba(244,244,242,.95);box-shadow:0 1px 0 var(--lk)}
+.lg{margin-right:auto;flex:none}.lg img{height:38px}header #mb i{background:var(--bk)}
+header .hb,header.on .hb{background:var(--bk);color:#fff;border:1px solid var(--bk);white-space:nowrap;position:relative}
+nav a{white-space:nowrap}
+section{scroll-margin-top:70px}
+/* ===== hero: house cut-out rising into the headline ===== */
+.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);grid-template-areas:"h r" "s s" "f f";column-gap:4vw;align-items:start;padding:96px 4vw 40px;--iw:min(92vw,max(640px,calc((100svh - 270px)*1.636)),1500px)}
+.top h1{grid-area:h;align-self:end;position:relative;z-index:1;padding-left:3vw;font:500 clamp(2.8rem,min(6.4vw,11svh),7.4rem)/1.02 var(--f1);letter-spacing:-.015em}
+.top h1 span{display:block;white-space:nowrap}.top h1 span:last-child{font-style:italic;font-weight:400}
+.rt{grid-area:r;position:relative;z-index:3}.rt p{color:#3d3d3b;font-size:.98rem;margin-bottom:1.2rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.lt .btn.o{background:transparent;color:var(--bk)}.lt .btn.o:hover{background:var(--bk);color:#fff}
+.shot{grid-area:s;justify-self:center;position:relative;z-index:2;width:var(--iw);margin-top:calc(var(--iw)*-.024);pointer-events:none}
+.shot{aspect-ratio:1849/1130;pointer-events:auto;touch-action:pan-y}
+.shot .sd{position:absolute;left:0;width:100%;max-width:none;opacity:0;transition:opacity 1.1s ease;user-select:none}.shot .sd.on{opacity:1}
+.shot .sd:first-child{top:0;height:100%;border-radius:0 0 24px 24px}
+.shot .ph2{top:3%;height:97%;object-fit:cover;border-radius:24px}
+.dots{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);display:flex;padding:0 6px;border-radius:99px;background:rgba(20,20,20,.5)}
+.dots button{width:20px;height:26px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button:before{content:"";width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.55);transition:width .3s,background .3s}
+.dots button[aria-current=true]:before{width:16px;background:#fff}
+.top .facts{grid-area:f;justify-self:center;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.2rem;font-size:.85rem;color:var(--bk)}
+.top .facts li{background:rgba(20,20,20,.08);padding:.35rem .8rem;border-radius:99px}
+/* ===== services ===== */
+.svh{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:3rem}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cards li{background:#fff;border:1px solid var(--lk);border-radius:18px;padding:clamp(1.4rem,2.4vw,2.2rem);display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+.cards h3{font-size:clamp(1.4rem,2vw,1.85rem)}.cards p{color:#4d4d4b;flex:1}
+.cards .btn{margin-top:.6rem}
+/* ===== about ===== */
+.ab{max-width:60ch;margin-top:1.4rem;font-size:1.1rem;color:#cfcfcc}
+.about h3{font-size:clamp(1.6rem,2.6vw,2.2rem);margin-top:3.5rem}.about .pr{margin-top:1.6rem}.about .cta{margin-top:2.4rem}
+.about .btn.o{background:transparent;color:#fff}.about .btn.o:hover{background:#fff;color:var(--bk)}
+.fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+footer{padding-bottom:calc(2.4rem + 66px)}
+footer nav.fn{display:flex;position:static;inset:auto;height:auto;flex-direction:row;flex-wrap:wrap;background:none;padding:0;gap:1.2rem;overflow:visible}
+footer nav.fn a:not(.btn){font:400 .9rem var(--f2)}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.pr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .top{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "s" "r" "f";padding:92px 0 48px}
+ .top h1{padding:0 5vw;font-size:12vw;line-height:1.04}
+ .shot{justify-self:start;width:112vw;margin:-2.2vw 0 0 -12vw}.shot .sd{border-radius:0}.shot .sd:first-child{border-radius:0}.shot .ph2{border-radius:0}.dots{left:calc(50% + 6vw)}
+ .rt{padding:1.4rem 5vw 0}
+ .top .facts{justify-self:start;justify-content:flex-start;padding:0 5vw}
+ header .hb{order:2}#mb{order:3;flex:none}#nv{order:4}
+ header.mo{background:transparent;box-shadow:none}header.mo .lg img{filter:none}header.mo #mb i{background:#fff}header.mo .hb{display:none}
+ #nv a{color:#fff}#nv{gap:1.8rem;justify-content:safe center}
+}
+@media(max-width:640px){.cards,.pr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.lg img{height:30px}header .hb{padding:.5rem .75rem;font-size:.78rem}}
+@media(max-width:340px){header{gap:.3rem}.lg img{height:26px}header .hb{padding:.45rem .6rem;font-size:.72rem}}
+header .lg img{filter:invert(1)}header.mo .lg img{filter:none}
+body.mn .fab{display:none}
+@media(max-width:900px) and (max-height:500px){.top{grid-template-columns:minmax(0,1fr)}.top h1{font-size:7.4vw}.shot{width:min(112vw,160svh);justify-self:center;margin:-1.5vw 0 0}#nv{gap:.8rem}#nv a:not(.btn){font-size:1.4rem}}
+/* ===== Start Your Project button: fits its text, animated hover ===== */
+.btn.go,.lt .btn.go,.about .btn.go{--c:#141414;--t:#fff;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;flex:0 0 auto;width:fit-content;padding:.5rem .5rem .5rem 1.25rem;background:var(--c);color:var(--t);border:1px solid var(--c);transition:color .35s,transform .25s,box-shadow .25s}
+.about .btn.go{--c:#fff;--t:#141414}
+.btn.go:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--t);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.btn.go i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--t);color:var(--c);transition:background .35s,color .35s,transform .35s}
+@media(hover:hover){.btn.go:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.25);color:var(--c)}}
+.btn.go:focus-visible:before,.btn.go:active:before{transform:scaleX(1)}.btn.go:focus-visible,.btn.go:active{color:var(--c)}
+.btn.go:focus-visible i,.btn.go:active i{background:var(--c);color:var(--t);transform:rotate(-45deg)}
+.btn.go:active{transform:scale(.97)}
+@media(hover:hover){.btn.go:hover:before{transform:scaleX(1)}.btn.go:hover i{background:var(--c);color:var(--t);transform:rotate(-45deg)}}
+.btn.go span{line-height:1;display:block}.btn.go i{flex:none;line-height:0}.btn.go i svg{display:block}
+/* ===== headline sits BEHIND the house ===== */
+.top{--fs:clamp(2.8rem,min(6.4vw,11svh),7.4rem);--ov:calc(var(--fs)*.5 + var(--iw)*.022)}
+.top h1{z-index:1;font-size:var(--fs)}.shot{z-index:2;margin-top:calc(var(--ov)*-1)}
+.rt{padding-bottom:var(--ov)}
+.shot .ph2{top:0;height:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 7%,#000 20%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 7%,#000 20%)}
+@media(max-width:900px){.top{--fs:13vw}.shot{margin-top:-8.6vw}.rt{padding-bottom:0}}
+@media(max-width:900px) and (max-height:500px){.top{--fs:7.4vw}.top h1{font-size:var(--fs)}.shot{margin-top:-5.5vw}}
+
+/* ===== hero v2: full-bleed photo, big uppercase headline (Tier One style) ===== */
+header,header.on{color:#fff;background:transparent;box-shadow:none}
+header.on{background:rgba(20,20,20,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header .lg img{filter:none}header #mb i{background:#fff}
+.top.hero{display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:100svh;padding:0;background:#141414;color:#fff;overflow:hidden;isolation:isolate}
+.top.hero .shot{position:absolute;inset:0;width:100%;height:100%;margin:0;aspect-ratio:auto;justify-self:auto;z-index:0;background:radial-gradient(ellipse at 68% 100%,#4a4a47 0,#1b1b1b 62%,#141414 100%)}
+.top.hero .shot .sd,.top.hero .shot .sd:first-child,.top.hero .shot .ph2{top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:0;-webkit-mask-image:none;mask-image:none}
+.top.hero .shot .sd:first-child{object-position:68% 100%}
+.top.hero .shot:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,14,14,.82) 0,rgba(14,14,14,.5) 12%,rgba(14,14,14,.2) 35%,rgba(14,14,14,.88) 100%)}
+.top.hero .hc{position:relative;z-index:2;padding:120px 5vw 2.4rem;max-width:1200px;pointer-events:none}.top.hero .hc a{pointer-events:auto}
+.top.hero .lead{font:italic 400 clamp(1.6rem,3.2vw,2.8rem)/1.1 var(--f1);margin-bottom:.6rem;color:#fff}
+.top.hero h1{font:600 clamp(2.7rem,7.4vw,7rem)/.98 var(--f2);text-transform:uppercase;letter-spacing:-.025em;padding:0;max-width:12ch}
+.top.hero .hp2{max-width:54ch;margin:1.5rem 0 2rem;font-size:clamp(1rem,1.25vw,1.12rem);color:rgba(255,255,255,.86)}
+.top.hero .btn.go{--c:#fff;--t:#141414}
+.top.hero .facts{position:relative;z-index:2;justify-self:auto;justify-content:flex-start;margin:0;padding:0 5vw 28px;color:#fff;gap:.5rem}
+.top.hero .facts li{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:.35rem .8rem;border-radius:99px}
+.top.hero .dots{display:none}
+@media(min-width:1101px){.fab{display:none}}
+footer nav.sn{align-items:center;gap:.7rem}footer nav.sn a:not(.so){margin-left:.6rem}
+.so{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid var(--ln);border-radius:50%;color:#fff;transition:background .25s,color .25s}
+@media(hover:hover){.so:hover{background:#fff;color:var(--bk)}}
+@media(max-width:900px){.top.hero{min-height:0}.top.hero .hc{padding-top:120px}.top.hero h1{font-size:clamp(2.1rem,11.2vw,4.6rem)}.top.hero .shot .sd:first-child{object-position:62% 100%}.top.hero .dots{right:5vw;left:auto}}
+
+/* projects on dark */
+#projects .fl button{border-color:var(--ln);color:#fff}
+#projects .fl button[aria-pressed=true]{background:#fff;color:var(--bk);border-color:#fff}
+#projects .gl figcaption span{color:#b9b9b6}
+/* chat widget */
+.fab{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.chat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:10px;animation:hdi 1s .5s backwards}
+#chk{display:flex;align-items:center;gap:.55rem;background:#fff;color:#141414;border:0;border-radius:99px;padding:.8rem 1.15rem;font:600 .95rem var(--f2);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.chm{display:flex;flex-direction:column;background:#fff;color:#141414;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.3)}.chm[hidden]{display:none}
+.chm a{padding:.9rem 1.2rem;text-decoration:none;font:500 .95rem var(--f2);border-top:1px solid rgba(20,20,20,.1);white-space:nowrap}.chm a:first-child{border-top:0}
+@media(hover:hover){.chm a:hover{background:#f0f0ee}}
+.chat :focus-visible{outline:2px solid #141414;outline-offset:2px;box-shadow:0 0 0 4px #fff}
+body.mn .chat{display:none}
+#services{padding-top:clamp(36px,6vw,80px)}#services .svh{margin-bottom:2rem}
+
+#cclose{display:none}
+#cmod.open{position:fixed;inset:0;z-index:96;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:rgba(10,10,10,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:max(4vh,24px) 4vw calc(4vh + env(safe-area-inset-bottom,0px));display:block}
+#cmod.open #cf,#cmod.open #cr{max-width:680px;width:100%;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#cmod.open .rv{opacity:1;transform:none;transition:none}
+#cmod.open #cclose{display:flex;position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:max(14px,2.5vw);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#141414;font:300 2rem/1 var(--f2);align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+</style></head><body id="top">
+<header id="hd"><a class="lg" href="#top" aria-label="Terraform Architects"><img data-i="logo" alt="Terraform Architects"></a>
+<nav id="nv" aria-label="Main"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About Us</a><a href="#contact">Contact Us</a></nav>
+<button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="nv"><i></i><i></i></button></header>
+<main>
+<section class="top hero"><div class="shot" id="sl" role="region" aria-roledescription="carousel" aria-label="Featured projects">
+<img class="sd on" src="assets/hero-house-v2.webp" onerror="this.style.visibility='hidden'" width="1849" height="1106" fetchpriority="high" alt="Modern two-storey house with a stone feature wall, steel balcony rails and a landscaped front fence">
+<img class="sd ph2" data-k="exterior-angle" alt="Two-storey restaurant, corner view" aria-hidden="true">
+<img class="sd ph2" data-k="living" alt="Living and dining area" aria-hidden="true">
+<img class="sd ph2" data-k="exterior-front" alt="Two-storey restaurant, front view" aria-hidden="true">
+<img class="sd ph2" data-k="dining" alt="Dining hall with slatted timber ceiling" aria-hidden="true">
+<img class="sd ph2" data-k="kitchen" alt="U-shaped kitchen" aria-hidden="true">
+<img class="sd ph2" data-k="exterior-street" alt="Street frontage" aria-hidden="true">
+<img class="sd ph2" data-k="arches" alt="Arched feature wall" aria-hidden="true">
+<img class="sd ph2" data-k="counter" alt="Service counter" aria-hidden="true">
+<img class="sd ph2" data-k="gallery-bar" alt="Bar seating and gallery wall" aria-hidden="true">
+<div class="dots" id="dots"></div></div><div class="hc"><p class="lead">Build your dream with us</p><h1>Full-service design &amp; build firm</h1><p class="hp2">We turn your vision into a home or space that is planned, priced and built by the same people.</p><a class="btn go" href="#contact" data-req="Start a project"><span>Schedule a Consultation</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div><ul class="facts"><li>Design &amp; Build</li><li>Quezon City, Metro Manila</li><li>Free first consultation</li></ul></section>
+
+<section id="services" class="w lt"><div class="svh"><div><h2>What we do</h2><p class="sub">Choose a service to start your consultation.</p></div>
+</div>
+<ul class="cards">
+<li><h3>Architectural and Engineering Plans</h3><p>Architectural and engineering drawings that set out your project before construction.</p><a class="btn sm" href="#contact" data-req="Start a project" data-svc="Architectural and Engineering Plans">Inquire Now</a></li>
+<li><h3>Masterplan</h3><p>The overall layout of a site: how buildings, access and open spaces fit together.</p><a class="btn sm" href="#contact" data-req="Start a project" data-svc="Masterplan">Inquire Now</a></li>
+<li><h3>Architectural Interiors / Interior Design</h3><p>Layouts, materials and built-in furniture that fit how you live and work.</p><a class="btn sm" href="#contact" data-req="Start a project" data-svc="Architectural Interiors / Interior Design">Inquire Now</a></li>
+<li><h3>Design and Build</h3><p>Design and construction handled by one company, from first sketch to turnover.</p><a class="btn sm" href="#contact" data-req="Start a project" data-svc="Design and Build">Inquire Now</a></li>
+<li><h3>Interior Fit Outs</h3><p>Finishes, built-ins and installations that make an interior ready to use.</p><a class="btn sm" href="#contact" data-req="Start a project" data-svc="Interior Fit Outs">Inquire Now</a></li>
+<li><h3>Resort / Pool and Spas</h3><p>Design for resorts, swimming pools and spa areas.</p><a class="btn sm" href="#contact" data-req="Start a project" data-svc="Resort / Pool and Spas">Inquire Now</a></li>
+</ul></section>
+
+<section id="projects" class="w"><h2>Featured Projects</h2><p class="sub">A few of our building and interior designs. Tap any photo to view it larger.</p>
+<div class="fl" id="fl"><button aria-pressed="true" data-c="all">All</button><button aria-pressed="false" data-c="ext">Exteriors</button><button aria-pressed="false" data-c="com">Commercial interiors</button><button aria-pressed="false" data-c="res">Residential interiors</button></div>
+<div class="gl" id="gl"></div>
+<div class="cta" style="margin-top:2.4rem"><a class="btn" href="https://drive.google.com/file/d/1FQ1r4ystM8xGidFESo6p6x6kzJNBI0pt/view" target="_blank" rel="noopener">See More Projects</a><a class="btn o" href="#contact" data-req="Start a project">Plan Yours With Us</a></div></section>
+
+
+
+<section id="walkthrough" class="w lt"><div class="wk"><div class="wt rv"><h2>Walk through the space</h2><p class="sub">Take a look inside one of our interior designs, from the entry and stairs to the kitchen, study nook and bedroom.</p><div class="cta"><a class="btn go" href="#contact" data-req="Start a project"><span>Start Your Project</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a><a class="btn o" href="#projects">See our work</a></div></div><div class="ph rv" id="ph"><video id="wv" muted loop playsinline preload="metadata" poster="assets/walkthrough-poster.jpg" aria-label="Interior design walkthrough video"><source src="assets/walkthrough.mp4" type="video/mp4"></video><button id="wp" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><button id="wm" type="button" aria-label="Turn sound on" aria-pressed="false"><svg id="wmi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wmx" d="M17 9l4 6M21 9l-4 6"/></svg></button></div></div></section>
+
+<section id="about" class="w about"><h2>About Us</h2>
+<p class="ab">Terraform Architects is a design and build company in Quezon City. From the first sketch to the final turnover, you deal with one company.</p>
+<h3>How a project goes</h3>
+<ol class="pr">
+<li><b>Consultation</b><span>We visit your site and listen to your needs and budget.</span></li>
+<li><b>Design</b><span>Plans and 3D views, revised until you approve.</span></li>
+<li><b>Estimate</b><span>A clear, itemized cost and timeline.</span></li>
+<li><b>Build</b><span>Supervised construction with regular updates.</span></li>
+<li><b>Turnover</b><span>Final inspection and handover of your keys.</span></li></ol>
+<div class="cta"><a class="btn go" href="#contact" data-req="Start a project"><span>Start Your Project</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></section>
+
+<section id="contact" class="w lt"><h2>Contact Us</h2><p class="sub">Send us a message and attach your inspiration photos, photos of your lot or site, or a sketch of the house you have in mind. We reply by phone, email or message.</p>
+<div class="cw"><div id="cmod"><button type="button" id="cclose" aria-label="Close form">&times;</button>
+<form id="cf" novalidate aria-labelledby="cft"><h3 id="cft">Send us a message</h3><p class="sub">Fields marked * are required.</p>
+<div class="g">
+<div class="f"><label for="cn">Name *</label><input id="cn" name="name" required autocomplete="name"></div>
+<div><label for="ce">Email</label><input id="ce" name="email" type="email" autocomplete="email" inputmode="email"></div>
+<div><label for="cp">Phone *</label><input id="cp" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div>
+<div class="f"><label for="cq">How can we help?</label><select id="cq" name="request"><option>Start a project</option><option>Request a quotation</option><option>General inquiry</option></select></div>
+<div class="f"><label for="cs">I am interested in</label><select id="cs" name="service"><option>Architectural and Engineering Plans</option><option>Masterplan</option><option>Architectural Interiors / Interior Design</option><option>Design and Build</option><option>Interior Fit Outs</option><option>Resort / Pool and Spas</option><option selected>Not sure yet</option></select></div>
+<div class="f"><label for="cm">Message *</label><textarea id="cm" name="message" required placeholder="Tell us about your project: location, lot size, budget, number of rooms, timeline"></textarea></div>
+<div class="f"><label for="cx">Attachments (optional)</label>
+<div class="dz" id="dz"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><b>Choose files or drop them here</b><span>Inspiration photos, site photos, house sketches, PDF plans</span><input id="cx" name="files" type="file" multiple accept="image/*,.pdf,.dwg,.dxf,.doc,.docx" aria-describedby="cnote"></div>
+<ul class="fs" id="fs" aria-label="Selected files"></ul>
+<p class="cnote" id="cnote">Up to 8 files, 10 MB each (images, PDF, DWG, DOC).</p><p class="cerr" id="cerr" role="alert"></p></div>
+<div class="hp" aria-hidden="true"><label for="cw">Leave this empty</label><input id="cw" name="website" tabindex="-1" autocomplete="off"></div>
+</div>
+<button class="btn" id="cb" type="submit">Send</button></form>
+<div id="cr" role="status" tabindex="-1"><h3 id="crt">Message ready</h3><p class="sub" id="crs" style="margin-top:0"></p><pre id="cpre"></pre><div class="cta"><a class="btn" id="cm2" href="https://www.facebook.com/share/1E2cL2BH34/" target="_blank" rel="noopener">Message us on Facebook</a><a class="btn o" id="cem" href="#">Send by email</a><button class="btn o" id="csh" type="button" hidden>Share with files</button><button class="btn o" id="ccp" type="button">Copy message</button><button class="btn o" id="cbk" type="button">Edit message</button></div></div>
+</div>
+<ul class="ct"><li><b>Office</b>El Pueblo Condominium, Quezon City, Philippines 1117</li><li><b>Phone</b><a href="tel:+639363034899">0936 303 4899</a></li><li><b>Email</b><a href="mailto:terraformarchitects25@gmail.com">terraformarchitects25@gmail.com</a></li><li><b>Hours</b>Always open</li><li><b>Facebook</b><a href="https://www.facebook.com/share/1E2cL2BH34/" target="_blank" rel="noopener">Terraform Architects</a></li></ul></div></section>
+</main>
+<footer><img data-i="logo" alt="Terraform Architects"><nav class="fn" aria-label="Footer"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About Us</a><a href="#contact">Contact Us</a></nav><nav class="fn sn" aria-label="Social media"><a class="so" href="https://www.facebook.com/share/1E2cL2BH34/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a><a class="so" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="so" href="#" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.37-2.48V9.66a5.7 5.7 0 0 0-.78-.05A5.7 5.7 0 1 0 15.54 15.3V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.24-1.48z"/></svg></a><a href="https://drive.google.com/file/d/1FQ1r4ystM8xGidFESo6p6x6kzJNBI0pt/view" target="_blank" rel="noopener">Our Portfolio</a></nav><span>© 2026 Terraform Architects.</span></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="lx" aria-label="Close">×</button><button id="lp" aria-label="Previous">‹</button><button id="ln" aria-label="Next">›</button><img alt=""><p></p></div>
+
+<div class="chat" id="chat"><div class="chm" id="chx" hidden><a href="https://www.facebook.com/share/1E2cL2BH34/" target="_blank" rel="noopener">Message on Facebook</a><a href="viber://chat?number=%2B639363034899">Message on Viber</a><a href="tel:+639363034899">Call 0936 303 4899</a></div><button id="chk" type="button" aria-expanded="false" aria-controls="chx"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat with us</button></div>
+<div class="fab"><button id="tp" aria-label="Back to top">↑</button></div>
+
+<script>
+const I={"logo": "assets/logo.png", "exterior-front": "assets/exterior-front.jpg", "exterior-angle": "assets/exterior-angle.jpg", "exterior-street": "assets/exterior-street.jpg", "dining": "assets/dining.jpg", "arches": "assets/arches.jpg", "counter": "assets/counter.jpg", "breeze-block": "assets/breeze-block.jpg", "gallery-bar": "assets/gallery-bar.jpg", "living": "assets/living.jpg", "kitchen": "assets/kitchen.jpg"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('[data-i]').forEach(e=>e.src=I[e.dataset.i]);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,hd=$('#hd'),tp=$('#tp');
+function tick(){hd.classList.toggle('on',scrollY>40);tp.classList.toggle('show',scrollY>600)}
+addEventListener('scroll',tick,{passive:true});tick();
+tp.onclick=()=>scrollTo({top:0,behavior:rm?'auto':'smooth'});
+/* menu */
+const mb=$('#mb'),nv=$('#nv');function menu(o){mb.setAttribute('aria-expanded',o);nv.classList.toggle('o',o);hd.classList.toggle('mo',o);document.body.style.overflow=o?'hidden':'';document.body.classList.toggle('mn',o)}
+addEventListener('resize',()=>{if(innerWidth>900&&nv.classList.contains('o'))menu(false)});
+mb.onclick=()=>menu(mb.getAttribute('aria-expanded')!=='true');$$('#nv a').forEach(a=>a.onclick=()=>menu(false));
+/* gallery */
+const P=[['exterior-front','ext','Two-storey restaurant, front view','Glass balcony, timber soffit and breeze-block screen'],['exterior-angle','ext','Two-storey restaurant, corner view','Cream cladding with dark accents'],['exterior-street','ext','Street frontage','Open dining level with planter box and entry steps'],['dining','com','Dining hall','Slatted timber ceiling and white-top tables'],['arches','com','Arched feature wall','Timber slats, hanging planters and display shelves'],['counter','com','Service counter','Curved counter, display glass and beverage chillers'],['breeze-block','com','Breeze-block window seating','Natural light and greenery along the street side'],['gallery-bar','com','Bar seating and gallery wall','Slatted bar counter under a framed photo wall'],['living','res','Living and dining','Warm oak, soft whites and a wood-slat entry door'],['kitchen','res','U-shaped kitchen','Marble-look backsplash and breakfast bar']];
+const gl=$('#gl');P.forEach((x,i)=>{const f=document.createElement('figure');f.dataset.c=x[1];f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','View '+x[2]);
+ f.innerHTML='<div class="im"><img alt="" decoding="async"></div><figcaption><b></b><span></span></figcaption>';f.querySelector('img').src=I[x[0]];f.querySelector('img').alt=x[2]+'. '+x[3];f.querySelector('b').textContent=x[2];f.querySelector('span').textContent=x[3];
+ f.onclick=()=>open(x);f.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(x)}};gl.appendChild(f)});
+function bal(){const v=$$('#gl figure:not([hidden])');v.forEach(f=>f.classList.remove('w3','w6'));const w=innerWidth,c=w<=560?1:w<=900?2:3,r=v.length%c;if(c===3&&r===1)v[v.length-1].classList.add('w6');else if(c===3&&r===2){v[v.length-1].classList.add('w3');v[v.length-2].classList.add('w3')}else if(c===2&&r===1)v[v.length-1].classList.add('w6')}
+$$('#fl button').forEach(b=>b.onclick=()=>{$$('#fl button').forEach(o=>o.setAttribute('aria-pressed',o===b));$$('#gl figure').forEach(f=>f.hidden=b.dataset.c!=='all'&&f.dataset.c!==b.dataset.c);bal()});bal();addEventListener('resize',bal);
+const lb=$('#lb');let cur=null,last=null;
+function vis(){return P.filter(x=>{const f=[...gl.children][P.indexOf(x)];return !f.hidden})}
+function open(x){cur=x;last=document.activeElement;lb.querySelector('img').src=I[x[0]];lb.querySelector('img').alt=x[2];lb.querySelector('p').innerHTML='<b></b><span></span>';lb.querySelector('b').textContent=x[2];lb.querySelector('span').textContent=x[3];lb.classList.add('o');document.body.style.overflow='hidden';$('#lx').focus()}
+function shut(){lb.classList.remove('o');document.body.style.overflow='';last&&last.focus()}
+function step(d){const v=vis();open(v[(v.indexOf(cur)+d+v.length)%v.length])}
+$('#lx').onclick=shut;$('#lp').onclick=()=>step(-1);$('#ln').onclick=()=>step(1);lb.onclick=e=>{if(e.target===lb)shut()};
+addEventListener('keydown',e=>{if(lb.classList.contains('o')){if(e.key==='Escape')shut();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)}else if(e.key==='Escape')menu(false)});
+/* reveal + parallax */
+$$('.cards li,.pr li,.ct li,.fl,.sub,#cf,.gl figure').forEach(e=>e.classList.add('rv'));
+$$('.pr li').forEach((e,i)=>e.style.transitionDelay=i*90+'ms');
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach(e=>io.observe(e));
+/* gentle photo parallax inside the gallery */
+let pr=0;function par(){if(pr)return;pr=requestAnimationFrame(()=>{pr=0;if(rm)return;const vh=innerHeight;
+ $$('.gl figure:not([hidden]) .im').forEach(f=>{const r=f.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;f.firstElementChild.style.setProperty('--py',Math.max(-14,Math.min(14,(r.top+r.height/2-vh/2)*-.09))+'px')})})}
+addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();
+/* contact form with attachments */
+const CONTACT_ENDPOINT='';/* optional: paste a Formspree / Web3Forms URL here so messages + files are delivered straight to the inbox */
+const MAXF=8,MAXB=10*1048576,OKX=/\.(jpe?g|png|webp|gif|heic|heif|pdf|dwg|dxf|docx?)$/i;
+const cf=$('#cf'),cr=$('#cr'),fsl=$('#fs'),cin=$('#cx'),cerr=$('#cerr'),dz=$('#dz');let files=[],ctxt='';
+const sz=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
+function addFiles(list){const er=[];[...list].forEach(f=>{if(files.length>=MAXF){er.push('Only '+MAXF+' files can be attached.');return}
+ if(!(f.type.startsWith('image/')||f.type==='application/pdf'||OKX.test(f.name))){er.push(f.name+' is not a supported file type.');return}
+ if(f.size>MAXB){er.push(f.name+' is larger than 10 MB.');return}
+ if(files.some(o=>o.name===f.name&&o.size===f.size))return;files.push(f)});
+ cerr.textContent=[...new Set(er)].join(' ');draw()}
+function draw(){fsl.innerHTML='';files.forEach((f,i)=>{const li=document.createElement('li'),th=document.createElement('div'),nm=document.createElement('div'),x=document.createElement('button');th.className='th';nm.className='nm';nm.textContent=f.name+' · '+sz(f.size);nm.title=f.name;
+ if(f.type.startsWith('image/')&&!/hei[cf]$/i.test(f.name)){const im=document.createElement('img'),u=URL.createObjectURL(f);im.src=u;im.alt='';im.onload=()=>URL.revokeObjectURL(u);th.appendChild(im)}else th.textContent=(f.name.split('.').pop()||'FILE').toUpperCase().slice(0,4);
+ x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+f.name);x.onclick=()=>{files.splice(i,1);cerr.textContent='';draw()};li.append(th,nm,x);fsl.appendChild(li)})}
+cin.onchange=()=>{addFiles(cin.files);cin.value=''};
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('dg')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('dg')}));
+dz.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files)addFiles(e.dataTransfer.files)});
+function cshow(t,s){$('#crt').textContent=t;$('#crs').textContent=s;cf.style.display='none';cr.style.display='block';cr.scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});cr.focus({preventScroll:true})}
+cf.onsubmit=async e=>{e.preventDefault();if($('#cw').value)return;let bad=false;['cn','cp','cm'].forEach(id=>{const el=$('#'+id),b=!el.value.trim();el.classList.toggle('bad',b);if(b&&!bad){el.focus();bad=true}});
+ const em=$('#ce');if(em.value&&!em.checkValidity()){em.classList.add('bad');if(!bad){em.focus();bad=true}}else em.classList.remove('bad');if(bad)return;
+ const v=id=>$('#'+id).value.trim()||'Not provided';
+ ctxt=['New message from the website','Request: '+v('cq'),'Name: '+v('cn'),'Phone: '+v('cp'),'Email: '+v('ce'),'Interested in: '+v('cs'),'Message: '+v('cm'),'Attachments: '+(files.length?files.map(f=>f.name).join(', '):'None')].join('\n');
+ const b=$('#cb');
+ if(CONTACT_ENDPOINT){b.disabled=true;b.textContent='Sending...';try{const fd=new FormData(cf);fd.delete('files');files.forEach(f=>fd.append('attachment',f,f.name));fd.append('subject','New message from the website');
+  const r=await fetch(CONTACT_ENDPOINT,{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw 0;cf.reset();files=[];draw();cshow('Message sent','Thank you. We received your message and files and will get back to you soon.');$('#cpre').textContent='';$('#cpre').style.display='none';
+  [$('#cm2'),$('#cem'),$('#ccp'),$('#csh')].forEach(n=>n.style.display='none');$('#cbk').textContent='Send another message';b.disabled=false;b.textContent='Send';return}catch(_){b.disabled=false;b.textContent='Send';cerr.textContent='We could not send your message right now. Please try again, or call 0936 303 4899.';return}}
+ $('#cpre').style.display='';$('#cpre').textContent=ctxt;$('#cem').href='mailto:terraformarchitects25@gmail.com?subject='+encodeURIComponent($('#cq').value+' from '+$('#cn').value.trim())+'&body='+encodeURIComponent(ctxt+(files.length?'\n\n(Please attach your files to this email.)':''));
+ const can=files.length&&navigator.canShare&&navigator.canShare({files});$('#csh').hidden=!can;
+ cshow('Almost done','Choose how to send. '+(files.length?(can?'Tap "Share with files" to send your message and photos together. ':'Your files are not sent automatically, so attach them in your email or Messenger chat. '):'')+'When you tap "Message us on Facebook", your message is copied so you can paste it in the chat.')};
+$('#csh').onclick=async()=>{try{await navigator.share({files,title:'Message to Terraform Architects',text:ctxt})}catch(_){}};
+$('#ccp').onclick=async function(){try{await navigator.clipboard.writeText(ctxt)}catch(e){const t=document.createElement('textarea');t.value=ctxt;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}this.textContent='Copied';setTimeout(()=>this.textContent='Copy message',1800)};
+$('#cbk').onclick=()=>{$('#cbk').textContent='Edit message';cr.style.display='none';cf.style.display='block';[$('#cm2'),$('#cem'),$('#ccp')].forEach(n=>n.style.display='');cf.scrollIntoView({behavior:'auto',block:'center'})};
+/* booking / message buttons: preselect the request and service in the form */
+const cmod=$('#cmod');let cmBack=null;
+function openC(){cmBack=document.activeElement;cmod.classList.add('open');document.body.style.overflow='hidden';cmod.scrollTop=0;setTimeout(()=>{const t=cr.style.display==='block'?cr:$('#cn');t&&t.focus({preventScroll:true})},60)}
+function closeC(){cmod.classList.remove('open');document.body.style.overflow='';cmBack&&cmBack.focus&&cmBack.focus({preventScroll:true})}
+$('#cclose').onclick=closeC;
+cmod.addEventListener('mousedown',e=>{if(e.target===cmod)closeC()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cmod.classList.contains('open'))closeC()});
+$$('a[data-req]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(cr.style.display==='block')$('#cbk').click();$('#cq').value=a.dataset.req;if(a.dataset.svc)$('#cs').value=a.dataset.svc;menu(false);openC()}));
+$('#cm2').addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(ctxt).catch(()=>{})});
+
+/* hero slideshow */
+(()=>{const box=$('#sl'),S=$$('#sl .sd'),D=$('#dots');let n=0,t=0,x0=null,seen=true;
+const load=i=>{const im=S[i];if(im.dataset.src){im.src=im.dataset.src;delete im.dataset.src}else if(im.dataset.k){im.src=I[im.dataset.k];delete im.dataset.k}return im};
+function go(i){i=(i+S.length)%S.length;const im=load(i);const show=()=>{S[n].classList.remove('on');S[n].setAttribute('aria-hidden','true');D.children[n].removeAttribute('aria-current');n=i;im.classList.add('on');im.removeAttribute('aria-hidden');D.children[n].setAttribute('aria-current','true');load((n+1)%S.length);plan()};
+ clearTimeout(t);if(im.decode)im.decode().then(show,show);else show()}
+function plan(){clearTimeout(t);if(!rm&&seen&&!document.hidden)t=setTimeout(()=>go(n+1),4000)}
+S.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show photo '+(i+1));b.onclick=()=>go(i);D.appendChild(b)});D.children[0].setAttribute('aria-current','true');
+box.addEventListener('pointerdown',e=>x0=e.clientX);box.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)go(n+(d<0?1:-1))});
+box.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('visibilitychange',plan);
+new IntersectionObserver(es=>{seen=es[0].isIntersecting;plan()},{threshold:.2}).observe(box);
+load(1);plan()})();
+
+/* walkthrough video */
+const wv=$('#wv'),ph=$('#ph'),wm=$('#wm'),wp=$('#wp'),wmx=$('#wmx');let hold=false;
+function play(){const p=wv.play();if(p&&p.catch)p.catch(()=>{})}
+wv.addEventListener('play',()=>ph.classList.add('pl'));
+wv.addEventListener('pause',()=>ph.classList.remove('pl'));
+wp.addEventListener('click',e=>{e.stopPropagation();hold=false;play()});
+wv.addEventListener('click',()=>{if(wv.paused){hold=false;play()}else{hold=true;wv.pause()}});
+wm.addEventListener('click',e=>{e.stopPropagation();wv.muted=!wv.muted;wm.setAttribute('aria-pressed',String(!wv.muted));wm.setAttribute('aria-label',wv.muted?'Turn sound on':'Turn sound off');wmx.style.display=wv.muted?'':'none'});
+new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){if(!rm&&!hold)play()}else wv.pause()}),{threshold:.35}).observe(ph);
+
+/* chat widget */
+(()=>{const k=document.getElementById('chk'),x=document.getElementById('chx');const set=o=>{x.hidden=!o;k.setAttribute('aria-expanded',String(o))};
+k.addEventListener('click',()=>set(x.hidden));
+document.addEventListener('click',e=>{if(!x.hidden&&!e.target.closest('#chat'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!x.hidden){set(false);k.focus()}})})();
+</script></body></html>
